@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bortle</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Estimates the Bortle class where you are and finds darker places nearby. Works offline.">
+<meta name="theme-color" content="#0b0f24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bortle">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="sky">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <nav>
+    <p id="where">My sky</p>
+    <button id="refresh" type="button">Update</button>
+  </nav>
+  <p id="jump"><a href="#darker">Places</a> <a href="#moon">Moon</a> <a href="#events">Sky events</a></p>
+  <div id="reading" hidden>
+    <h1><span>Estimated Bortle class</span> <b id="number"></b></h1>
+    <p id="name"></p>
+    <p id="look"></p>
+    <dl id="facts"></dl>
+  </div>
+  <p id="status" role="status">Finding you…</p>
+  <button id="eye" class="main" type="button" hidden>Check by eye</button>
+</header>
+
+<main>
+  <section id="darker" hidden>
+    <div class="title">
+      <h2>Darker places</h2>
+      <label>Within <select id="radius"></select></label>
+    </div>
+    <div id="map">
+      <canvas id="light" width="600" height="600" role="img" aria-label="Map of light pollution around you"></canvas>
+      <div id="pins"></div>
+    </div>
+    <div id="scale" aria-hidden="true"></div>
+    <p class="hint">Bortle 1 is darkest and 9 is brightest. Tap anywhere on the map to read that spot.</p>
+    <div id="picked" aria-live="polite" hidden></div>
+    <div id="sort" role="group" aria-label="Sort places">
+      <button type="button" data-sort="dark" aria-pressed="true">Darkest</button>
+      <button type="button" data-sort="near" aria-pressed="false">Nearest</button>
+    </div>
+    <p id="placeStatus" role="status"></p>
+    <ul id="places"></ul>
+    <p class="hint">Distances are in a straight line. Check that a place is open and safe after dark before you go.</p>
+  </section>
+
+  <section id="moon">
+    <div class="title">
+      <h2>Moon calendar</h2>
+      <button id="today" type="button">Today</button>
+    </div>
+    <div id="month">
+      <button id="prev" type="button" aria-label="Previous month">‹</button>
+      <h3 id="monthName" aria-live="polite"></h3>
+      <button id="next" type="button" aria-label="Next month">›</button>
+    </div>
+    <div id="week" aria-hidden="true"></div>
+    <div id="days"></div>
+    <p class="hint" id="moonHint"></p>
+    <div id="night" aria-live="polite"></div>
+  </section>
+
+  <section id="events">
+    <h2>Sky events</h2>
+    <p class="hint" id="eventHint"></p>
+    <div id="kinds" role="group" aria-label="Filter events"></div>
+    <ol id="eventList"></ol>
+  </section>
+
+  <section id="offline" hidden>
+    <h2>Use it offline</h2>
+    <p id="install" hidden>In Safari, tap Share, then Add to Home Screen. Open Bortle from its new icon once while you have signal, because the icon keeps its own saved data.</p>
+    <p id="saved"></p>
+    <button id="save" class="main" type="button"></button>
+  </section>
+
+  <section>
+    <h2>About the number</h2>
+    <p>The Bortle scale describes how the whole sky looks to your eyes, so any app can only estimate it. This one can be a class off. It uses satellite data and a model of the light scattered back down from straight overhead. Moonlight, haze, snow and nearby streetlights aren’t included, and a city’s glow on the horizon can make a site worse than its number.</p>
+    <p>Other apps may show one class lower between 4 and 7. This one follows US National Park Service observations, where the usual conversion often came out too dark.</p>
+    <p>Sky brightness is a separate scale that runs the other way: about 22 is perfectly dark and about 17 is a big city center.</p>
+    <p>Your location stays on your phone. Finding places sends the rough centers of dark areas near you to OpenStreetMap’s search service.</p>
+    <p class="credit">Sky brightness: <a href="https://djlorenz.github.io/astronomy/lp/">Light Pollution Atlas 2025</a> by David Lorenz. The atlas reports overhead brightness only, and the Bortle estimate is this app’s own. Places: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Cities and coastlines: Natural Earth. Moon and events: Astronomy Engine by Don Cross. Meteor shower peaks: International Meteor Organization.</p>
+  </section>
+</main>
+
+<dialog id="eyeDialog" aria-labelledby="eyeTitle">
+  <h2 id="eyeTitle">What do you see?</h2>
+  <p>Pick a clear night with no Moon. Give your eyes 20 minutes away from screens, then choose the closest match.</p>
+  <ol id="classes"></ol>
+  <button type="button" id="eyeClose">Cancel</button>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
